@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英検3級 ライティング特訓マスター演習</title>
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-hover: #45a049;
+            --bg: #f4f6f8;
+            --card-bg: #ffffff;
+            --text: #333;
+            --accent: #007BFF;
+            --accent-hover: #0056b3;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --purple: #9b59b6;
+            --dark-gold: #c5a059;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        h1, h2 { text-align: center; margin-top: 0; color: #222; }
+
+        /* ホーム画面のメニュー */
+        .menu-section { display: block; }
+        .game-section { display: none; }
+        .essay-section { display: none; }
+
+        .menu-group {
+            margin-bottom: 25px;
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+        .menu-group h3 {
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: #444;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .study-flow-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .btn-lecture {
+            background: #fff;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .btn-lecture:hover {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            width: 100%;
+        }
+        @media (max-width: 480px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .study-flow-box { flex-direction: column; }
+        }
+        .menu-btn {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .menu-btn:hover {
+            border-color: var(--primary);
+            background-color: #f0fdf4;
+            transform: translateY(-2px);
+        }
+        .menu-btn .title { font-weight: bold; display: block; margin-bottom: 5px; padding-right: 24px; }
+        .menu-btn .desc { font-size: 0.8rem; color: #666; }
+        .crown-icon {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            font-size: 1.2rem;
+        }
+
+        /* 構造解説モーダル画面 */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: #fff;
+            max-width: 580px;
+            width: 100%;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            animation: fadeIn 0.3s ease;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-header {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 8px;
+            color: #222;
+        }
+        .modal-body {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #444;
+        }
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        /* 視覚的解説デザイン用の装飾 */
+        .visual-formula {
+            background: #eef3fc;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            margin: 10px 0 15px 0;
+            border-left: 5px solid var(--accent);
+            font-family: monospace;
+            line-height: 1.8;
+        }
+        .tpl-fixed { color: var(--accent); font-weight: bold; }
+        .tpl-arrange { background: #fff3cd; color: #b78103; padding: 2px 6px; border-radius: 4px; font-weight: bold; border: 1px solid #ffb300; display: inline-block; line-height: 1.2; margin: 2px 0; }
+        .arrange-box {
+            background: #fff9e6;
+            border: 1px solid #ffeeba;
+            padding: 14px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        /* ゲーム画面ナビゲーション */
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .back-btn {
+            background: #e0e0e0;
+            border: none;
+            color: #333;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .back-btn:hover { background: #d0d0d0; }
+        
+        .miss-counter {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--warning);
+            background: #fff3cd;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .question-box {
+            background-color: #eef9f0;
+            border-left: 5px solid var(--primary);
+            padding: 15px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .instruction {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* 操作説明ガイドバッジ */
+        .guide-badges {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 12px;
+            font-size: 0.85rem;
+            background: #fdfdfd;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #e9e9e9;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: bold;
+        }
+        .badge-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        /* 解答ワークスペース */
+        .sentence-workspace {
+            background: #fafafa;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            line-height: 2.5;
+            font-size: 1.1rem;
+        }
+
+        .slot-zone {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            min-width: 250px;
+            min-height: 42px;
+            background: #fff;
+            border: 2px dashed var(--primary);
+            border-radius: 6px;
+            vertical-align: middle;
+            padding: 4px 10px;
+            margin: 0 4px;
+        }
+
+        /* 単語ブロック */
+        .word-block {
+            background-color: #fff;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s;
+            font-weight: 500;
+            display: inline-block;
+            line-height: 1.2;
+        }
+        .word-block:hover {
+            border-color: var(--primary);
+            background-color: #f0fdf4;
+        }
+        .word-block.selected {
+            opacity: 0.3;
+            background-color: #e0e0e0;
+            border-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .choice-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 50px;
+        }
+
+        .btn-check {
+            display: block;
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-check:hover { background-color: var(--primary-hover); }
+
+        /* 結果 ＆ 解説表示エリア */
+        .result-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+            line-height: 1.6;
+        }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .force-show { background-color: #e2f0fe; color: #1a4a75; border: 1px solid #b8daff; }
+
+        .explanation-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            border-bottom: 2px solid dotted;
+            padding-bottom: 5px;
+        }
+        .explanation-body {
+            font-size: 0.95rem;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        .explanation-body ul { margin: 5px 0; padding-left: 20px; }
+
+        /* 模擬テスト用インジケーター */
+        .test-progress {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--purple);
+            background: #f3ebd6;
+            padding: 6px 15px;
+            border-radius: 6px;
+        }
+
+        /* 課題英作文エリア用の装飾 */
+        .notebook-guide {
+            background: #fff8e1;
+            border: 2px solid #ffe082;
+            padding: 15px;
+            border-radius: 8px;
+            color: #5d4037;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="menuSection" class="menu-section">
+        <h1>英検3級 ライティング特訓</h1>
+        
+        <div class="menu-group" style="border: 2px solid var(--dark-gold); background: #fffdf6;">
+            <h3 style="color: var(--dark-gold); border-left-color: var(--dark-gold);">💡 学習を始める前に必ず読む！</h3>
+            <p style="font-size: 0.88rem; color: #555; margin-top:-5px; margin-bottom:12px;">なぜ短期間で完璧に書けるのか？採点基準の裏側と、5大テンプレートの確実な使いこなしイメージを解説。</p>
+            <button class="btn-check" style="background-color: var(--dark-gold);" onclick="openModal('strategy_guide')">
+                🔥 英検3級作文・必勝攻略ガイドを開く
+            </button>
+        </div>
+
+        <div class="menu-group">
+            <div class="study-flow-box">
+                <button class="btn-lecture" onclick="openModal('group1')">📖 ①の構造解説を確認する</button>
+            </div>
+            <h3>① 万能型「It is fun to 〜（楽しい系）」</h3>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startQuiz('fun_sports')">
+                    <span class="title">スポーツのお題 <span id="crown-fun_sports" class="crown-icon"></span></span>
+                    <span class="desc">Do you like playing sports?</span>
+                </button>
+                <button class="menu-btn" onclick="startQuiz('fun_cooking')">
+                    <span class="title">料理のお題 <span id="crown-fun_cooking" class="crown-icon"></span></span>
+                    <span class="desc">Do you like cooking for your family?</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-group">
+            <div class="study-flow-box">
+                <button class="btn-lecture" onclick="openModal('group2')">📖 ②の構造解説を確認する</button>
+            </div>
+            <h3>② 万能型「learn many things（役立つ系）」</h3>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startQuiz('learn_foreign')">
+                    <span class="title">海外・語学のお題 <span id="crown-learn_foreign" class="crown-icon"></span></span>
+                    <span class="desc">Do you want to study abroad?</span>
+                </button>
+                <button class="menu-btn" onclick="startQuiz('learn_museum')">
+                    <span class="title">施設・お出かけのお題 <span id="crown-learn_museum" class="crown-icon"></span></span>
+                    <span class="desc">Do you like going to museums?</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-group">
+            <div class="study-flow-box">
+                <button class="btn-lecture" onclick="openModal('group3')">📖 ③の構造解説を確認する</button>
+            </div>
+            <h3>③ 利便性型「It is easy / saves time（手軽・時短系）」</h3>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startQuiz('easy_shopping')">
+                    <span class="title">ネット買い物のお題 <span id="crown-easy_shopping" class="crown-icon"></span></span>
+                    <span class="desc">Do you like shopping on the Internet?</span>
+                </button>
+                <button class="menu-btn" onclick="startQuiz('easy_cooking')">
+                    <span class="title">外食・レストランのお題 <span id="crown-easy_cooking" class="crown-icon"></span></span>
+                    <span class="desc">Do you prefer eating at restaurants?</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-group">
+            <div class="study-flow-box">
+                <button class="btn-lecture" onclick="openModal('group4')">📖 ④の構造解説を確認する</button>
+            </div>
+            <h3>④ 習慣型「I often 〜 with friends（経験・日常系）」</h3>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startQuiz('often_weekend')">
+                    <span class="title">週末の過ごし方 <span id="crown-often_weekend" class="crown-icon"></span></span>
+                    <span class="desc">What do you like to do on weekends?</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-group">
+            <div class="study-flow-box">
+                <button class="btn-lecture" onclick="openModal('group5')">📖 ⑤の構造解説を確認する</button>
+            </div>
+            <h3>⑤ 公益型「It is good for health / nature（健康環境系）」</h3>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="startQuiz('good_bicycle')">
+                    <span class="title">自転車・運動のお題 <span id="crown-good_bicycle" class="crown-icon"></span></span>
+                    <span class="desc">Do you like riding bicycles?</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="menu-group" style="border: 2px dashed var(--purple); background: #fdfaff;">
+            <h3 style="color: var(--purple); border-left-color: var(--purple);">✏️ 実戦総合演習（超強化・本番模擬モード）</h3>
+            <p style="font-size: 0.85rem; color:#555; margin-top:-5px; margin-bottom:15px;">全表現からランダムに5問連続出題。妥協なしの合格ライン：<b>4問以上正解 / 全5問中</b></p>
+            <button class="btn-check" style="background-color: var(--purple);" onclick="startMockTest()">
+                模擬テスト(5問連続)に挑戦する <span id="crown-mock_test"></span>
+            </button>
+        </div>
+
+        <div class="menu-group" style="border: 2px solid var(--primary); background: #fafffa;">
+            <h3 style="color: var(--primary); border-left-color: var(--primary);">📝 最終関門：本番想定フル作文課題（ノート演習）</h3>
+            <p style="font-size: 0.85rem; color:#444; margin-top:-5px; margin-bottom:15px;">お題を見て手元のノートに全文記述（25〜35語）したあと、ワンタップで模範解答と解説を確認！</p>
+            <div class="menu-grid">
+                <button class="menu-btn" style="border-color: var(--primary);" onclick="startEssayExercise('essay1')">
+                    <span class="title">課題1：Yes/No型 <span id="crown-essay1" class="crown-icon"></span></span>
+                    <span class="desc">Do you like studying English?</span>
+                </button>
+                <button class="menu-btn" style="border-color: var(--primary);" onclick="startEssayExercise('essay2')">
+                    <span class="title">課題2：2択選択型 <span id="crown-essay2" class="crown-icon"></span></span>
+                    <span class="desc">Which do you prefer, hot weather or cold weather?</span>
+                </button>
+            </div>
+            <button class="btn-check" style="background-color: var(--primary); margin-top:12px;" onclick="startEssayExercise('essay3')">
+                課題3：疑問詞自由回答型（最難関） <span id="crown-essay3"></span>
+            </button>
+        </div>
+    </div>
+
+    <div id="gameSection" class="game-section">
+        <div class="nav-header">
+            <button class="back-btn" onclick="exitToMenu()">← メニューに戻る</button>
+            <div class="miss-counter" id="missCounter">あと 3 回ミスで解答表示</div>
+            <div class="test-progress" id="testProgress" style="display:none;">第 1 問 / 全 5 問</div>
+        </div>
+        
+        <div class="question-box" id="question"></div>
+        <div class="instruction">【英文を完成させてください】</div>
+        
+        <div class="guide-badges">
+            <span class="badge"><span class="badge-dot" style="background: var(--primary);"></span> 🟢 点線枠：下の単語ブロックを正しい順序で並べて2文を完成させてください。</span>
+        </div>
+        
+        <div class="sentence-workspace">
+            <span id="prefixText">First, </span> 
+            <div class="slot-zone" id="slotZone" onclick="clearBlocks()" title="クリックでブロックをリセット"></div>
+        </div>
+
+        <div class="instruction">【単語ブロック】（枠内の配置済みブロックを押すと個別に外せます）</div>
+        <div class="choice-pool" id="choicePool"></div>
+
+        <button class="btn-check" id="checkBtn" onclick="checkAnswer()">答え合わせ</button>
+        <div class="result-box" id="resultBox"></div>
+    </div>
+
+    <div id="essaySection" class="essay-section">
+        <div class="nav-header">
+            <button class="back-btn" onclick="showMenu()">← メニューに戻る</button>
+            <div style="font-size: 0.9rem; font-weight: bold; color: var(--primary);">🎯 本番記述シミュレーター</div>
+        </div>
+        
+        <div class="instruction">【作文問題（本番形式）】</div>
+        <div class="question-box" id="essayQuestion" style="background-color: #f0f4f8; border-left-color: var(--accent);"></div>
+        
+        <div class="notebook-guide">
+            ✏️ <b>手元のノートとペンを用意してください。</b><br>
+            このお題に対する「自分の意見 ＋ 理由2つ」を含んだ完全な作文（目安：25〜35語）をノートに実際に書き出してください。書き終わったら、下のボタンを押して答え合わせに進みましょう。
+        </div>
+        
+        <button class="btn-check" style="background-color: var(--accent);" onclick="submitEssay()">ノートに書き終えたので模範解答を確認する</button>
+        <div class="result-box" id="essayResultBox"></div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="lectureModal">
+    <div class="modal-content">
+        <div class="modal-header" id="modalTitle">構造解説</div>
+        <div class="modal-body" id="modalBody">解説内容</div>
+        <div class="modal-footer">
+            <button class="back-btn" onclick="closeModal()">閉じる</button>
+            <button class="btn-check" id="modalStartBtn" style="width:auto; padding:8px 20px; font-size:0.95rem;">この単元の特訓を始める</button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ポップアップ用データベース
+const lectureDatabase = {
+    strategy_guide: {
+        title: "🔥 英検3級作文・必勝攻略ガイド（学習の目的）",
+        body: `<h3>1. なぜ何でもかんでも「First,」から始めていいの？</h3>
+               <p>英検3級のライティングは、お題の形に関わらず<b>「あなたの意見と、その理由を2つ書きなさい」</b>という絶対指示がついています。そのため、全体の構成は100%以下の形に固定するのが最も安全です。</p>
+               <div class="visual-formula">
+                  1文目：<b>[自分の意見]</b>（Yes / No や、質問へのズバリ回答）<br>
+                  2文目：<span class="tpl-fixed">First,</span> <b>[理由の1つ目]</b>.<br>
+                  3文目：<span class="tpl-fixed">Second,</span> <b>[理由の2つ目]</b>.
+               </div>
+               <p>理由の1文目に「First,」、2文目に「Second,」を入れるだけで、採点基準である<b>「構成点（文章の流れ）」で確実に満点（4/4）</b>がもらえます。悩む時間をゼロにするための必須戦略です。</p>
+               
+               <h3>2. 5大テンプレートを本番でどうハメ込むかのイメージ</h3>
+               <p>本番でどんなお題（変化球）が来ても、自分が覚えた5つの型のどれかに<b>「お題の側を引きずり込んでハメる」</b>のが短期間マスターのコツです。</p>
+               <div class="arrange-box">
+                  <ul>
+                     <li><b>「〇〇は好き？」「〇〇に行くべき？」</b><br> ➔ 型①を使って <span class="tpl-fixed">it is fun for me to [〇〇する].</span> にハメる！</li>
+                     <li><b>「留学・読書・ネット・ニュース」などメリットを語る系</b><br> ➔ 型②を使って <span class="tpl-fixed">I can learn a lot of things about [〇〇].</span> にハメる！</li>
+                     <li><b>「スマホ・買い物・外食」などテクノロジーや現代生活系</b><br> ➔ 型③を使って <span class="tpl-fixed">it is easy for me to [〇〇].</span> や <span class="tpl-fixed">It saves time.</span> にハメる！</li>
+                  </ul>
+               </div>
+               <p style="font-size:0.9rem; color:var(--primary); font-weight:bold;">簡単なお決まりの型を「文法エラーゼロ」で書ききること。これが満点を取る唯一のロードマップです！</p>`,
+        targetQuiz: null
+    },
+    group1: {
+        title: "👑 攻略の型①「〜するのは楽しい」構文",
+        body: `<p>趣味、日常の行動、スポーツなど<b>「〜は好きですか？」系のすべての問題</b>に対応できる最強の必勝テンプレートです。</p>
+               <div class="instruction">▼ 覚えるべき固定のテンプレート（型）</div>
+               <div class="visual-formula">
+                   <span class="tpl-fixed">First, it is fun for me to</span> <span class="tpl-arrange">[ 動詞の原形 ]</span> <span class="tpl-arrange">[ 対象の言葉 ]</span>. <span class="tpl-arrange">[ 2文目の補強フレーズ ]</span>
+               </div>
+               <div class="arrange-box">
+                   <strong>💡 本番でのアレンジのやり方（例文）：</strong>
+                   <ul style="margin: 5px 0 0 0; padding-left: 20px; font-size: 0.9rem;">
+                       <li><b>スポーツのお題なら：</b> to の後ろに <span class="tpl-arrange">play tennis</span> を配置。2文目は <span class="tpl-arrange">It makes me happy.</span> で固定！</li>
+                       <li><b>料理のお題なら：</b> to の後ろに <span class="tpl-arrange">make dinner</span> を配置。2文目は <span class="tpl-arrange">I can have a good time.</span> で固定！</li>
+                   </ul>
+               </div>
+               <p style="margin-top:15px; font-size:0.85rem; color:var(--danger); background:#fff0f0; padding:8px; border-radius:4px; font-weight:bold;">
+                  ⚠️ 絶対厳守！：to の直後は 100%「動詞の原形」です。ひっかけ選択肢の to playing などの ~ing 形は絶対に繋げないでください！
+               </p>`,
+        targetQuiz: "fun_sports"
+    },
+    group2: {
+        title: "👑 攻略の型②「たくさん学べる・役立つ」構文",
+        body: `<p>留学、読書、施設訪問など<b>「知識を得る、経験を積むメリットがある問題」</b>に無双できるテンプレートです。</p>
+               <div class="instruction">▼ 覚えるべき固定のテンプレート（型）</div>
+               <div class="visual-formula">
+                   <span class="tpl-fixed">First, I/We can learn a lot of things about</span> <span class="tpl-arrange">[ 名詞 ]</span>. <span class="tpl-arrange">[ 2文目の補強フレーズ ]</span>
+               </div>
+               <div class="arrange-box">
+                   <strong>💡 本番でのアレンジのやり方（例文）：</strong>
+                   <ul style="margin: 5px 0 0 0; padding-left: 20px; font-size: 0.9rem;">
+                       <li><b>留学のお題なら：</b> about の後ろに <span class="tpl-arrange">foreign cultures</span>（外国の文化）を置く。2文目は <span class="tpl-arrange">It is useful for my future.</span>（将来役立つ）をドッキング。</li>
+                       <li><b>美術館のお題なら：</b> about の後ろに <span class="tpl-arrange">history</span>（歴史）を置く。2文目は <span class="tpl-arrange">It is interesting for me.</span> をドッキング。</li>
+                   </ul>
+               </div>
+               <p style="margin-top:15px; font-size:0.85rem; color:var(--accent); background:#edf5ff; padding:8px; border-radius:4px; font-weight:bold;">
+                  ✨ 得点テク：many things ではなく「a lot of things」をセットで丸暗記して並べることで、文字数を安全かつ確実に5語も稼げます！
+               </p>`,
+        targetQuiz: "learn_foreign"
+    },
+    group3: {
+        title: "👑 攻略の型③「〜は簡単・時短になる」構文",
+        body: `<p>インターネット、スマートフォン、外食など現代の<b>「利便性や効率の良さをアピールする問題」</b>で絶大な威力を発揮する型です。</p>
+               <div class="instruction">▼ 覚えるべき固定のテンプレート（型）</div>
+               <div class="visual-formula">
+                   <span class="tpl-fixed">First, it is easy for me to</span> <span class="tpl-arrange">[ 動詞の原形 ]</span> <span class="tpl-arrange">[ 対象の言葉 ]</span>. <span class="tpl-arrange">[ 時短・便利フレーズ ]</span>
+               </div>
+               <div class="arrange-box">
+                   <strong>💡 本番でのアレンジのやり方（例文）：</strong>
+                   <ul style="margin: 5px 0 0 0; padding-left: 20px; font-size: 0.9rem;">
+                       <li><b>ネット通販なら：</b> to の後ろに <span class="tpl-arrange">buy things</span> を置く。2文目は <span class="tpl-arrange">It saves time.</span>（時間の節約になる）で締める。</li>
+                       <li><b>レストラン外食なら：</b> to の後ろに <span class="tpl-arrange">eat dinner</span> を置く。2文目は <span class="tpl-arrange">It is convenient.</span>（便利だ）で締める。</li>
+                   </ul>
+               </div>
+               <p style="margin-top:15px; font-size:0.85rem; color:var(--warning); background:#fffafd; padding:8px; border-radius:4px; font-weight:bold;">
+                  ⚠️ 三単現トラップ：2文目の It saves time. の「s」を絶対に忘れないでください。save time だと文法項目で即減点されます！
+               </p>`,
+        targetQuiz: "easy_shopping"
+    },
+    group4: {
+        title: "👑 攻略の型④「よく〜と一緒に何々する」習慣構文",
+        body: `<p>週末の過ごし方、放課後の行動、好きな季節など<b>「具体的な日常のライフスタイル・経験」</b>を問われた時の型です。</p>
+               <div class="instruction">▼ 覚えるべき固定のテンプレート（型）</div>
+               <div class="visual-formula">
+                   <span class="tpl-fixed">First, I often</span> <span class="tpl-arrange">[ 動詞の原形 ]</span> <span class="tpl-arrange">[ 対象 of 言葉 ]</span> <span class="tpl-fixed">with my friends.</span> <span class="tpl-arrange">[ 感情フレーズ ]</span>
+               </div>
+               <div class="arrange-box">
+                   <strong>💡 本番でのアレンジのやり方（例文）：</strong>
+                   <ul style="margin: 5px 0 0 0; padding-left: 20px; font-size: 0.9rem;">
+                       <li><b>週末の過ごし方なら：</b> often の後ろに <span class="tpl-arrange">play video games</span> を置く。末尾の with my friends と綺麗に繋がり、2文目に <span class="tpl-arrange">It is very fun.</span> を置いて完成。</li>
+                   </ul>
+               </div>`,
+        targetQuiz: "often_weekend"
+    },
+    group5: {
+        title: "👑 攻略の型⑤「健康や自然環境に良い」公益型構文",
+        body: `<p>スポーツ、自転車、早起き、エコ活動、食べ物の選択など<b>「クリーンでポジティブな行動のメリット」</b>を肯定する無敵の盾です。</p>
+               <div class="instruction">▼ 覚えるべき固定のテンプレート（型）</div>
+               <div class="visual-formula">
+                   <span class="tpl-fixed">First, it is very good for my</span> <span class="tpl-arrange">[ health / nature ]</span>. <span class="tpl-arrange">[ ポジティブ感情フレーズ ]</span>
+               </div>
+               <div class="arrange-box">
+                   <strong>💡 本番でのアレンジのやり方（例文）：</strong>
+                   <ul style="margin: 5px 0 0 0; padding-left: 20px; font-size: 0.9rem;">
+                       <li><b>自転車や運動なら：</b> 末尾を <span class="tpl-arrange">health</span>（健康）にする。2文目は <span class="tpl-arrange">I can have a good time.</span> で綺麗に肉付け。</li>
+                   </ul>
+               </div>
+               <p style="margin-top:15px; font-size:0.85rem; color:var(--danger); background:#fff0f0; padding:8px; border-radius:4px; font-weight:bold;">
+                  ⚠️ 品詞トラップ注意：for my の後ろに来るのは名詞の「health」です。ひっかけ選択肢の「healthy」を選ぶと文法エラーになります！
+               </p>`,
+        targetQuiz: "good_bicycle"
+    }
+};
+
+// 全8問の並び替え用データベース
+const quizDatabase = {
+    fun_sports: {
+        question: "Do you like playing sports?",
+        correctGroups: [
+            ["it is", "fun", "for me", "to", "play", "tennis.", "It makes me happy."],
+            ["it is", "fun", "for me", "to", "play", "tennis.", "I can have a good time."],
+            ["it is", "fun", "for me", "to", "play", "tennis.", "I can make many friends."]
+        ],
+        dummyBlocks: ["is it", "for my", "playing", "to playing", "for me to playing"],
+        grammarTip: "<b>【It is fun for me to ＋ 動詞の原形】</b>（私にとって〜することは楽しい）の完璧な構文です。",
+        expPoints: ["2文目はハッピー系、楽しむ系、友達作り系どれを選んでも満点評価になります。", "to の後ろは必ず動詞の原形 <b>play</b> です。<i>playing</i> は100%誤りです。"]
+    },
+    fun_cooking: {
+        question: "Do you like cooking for your family?",
+        correctGroups: [
+            ["it is", "fun", "for me", "to", "make", "dinner.", "It makes me happy."],
+            ["it is", "fun", "for me", "to", "make", "dinner.", "I can have a good time."]
+        ],
+        dummyBlocks: ["is it", "for my", "making", "to making", "useful"],
+        grammarTip: "料理や家事のお題に対して『It is fun to 〜』を最適化させた応用形です。",
+        expPoints: ["dinner（夕食）に繋がる最も自然な動詞ブロックは原形の <b>make</b> です。", "2文目で理由を綺麗に補強し、安全に文字数をクリアします。"]
+    },
+    learn_foreign: {
+        question: "Do you want to study abroad in the future?",
+        correctGroups: [
+            ["I can", "learn", "a lot of", "things", "about", "foreign cultures.", "It is interesting for me."],
+            ["I can", "learn", "a lot of", "things", "about", "foreign cultures.", "It is useful for my future."]
+        ],
+        dummyBlocks: ["I'm learn", "learning", "a lot", "things of", "about to"],
+        grammarTip: "<b>【主語 ＋ can ＋ 動詞の原形 ＋ a lot of things about 〜】</b>の形です。",
+        expPoints: ["助動詞 <b>can の後ろは100%動詞の原形</b>（<b>learn</b>）です。<i>learning</i> はエラーブロックです。", "熟語 <b>a lot of things</b> は語数稼ぎとしても完璧です。"]
+    },
+    learn_museum: {
+        question: "Do you like going to museums?",
+        correctGroups: [
+            ["we can", "learn", "a lot of", "things", "about", "history.", "It is interesting for me."],
+            ["we can", "learn", "a lot of", "things", "about", "history.", "It is useful for my future."]
+        ],
+        dummyBlocks: ["we can study", "studying", "much of", "about to", "to look"],
+        grammarTip: "施設系のお題を『we can learn a lot of things about...』の型で完全撃破する構成です。",
+        expPoints: ["主語を <b>we can</b> にすることで、説得力のある理由になります。", "ダミー選択肢の <i>we can study</i> を選ぶと、熟語テンプレートが使えなくなり語数不足の危険性が上がります。"]
+    },
+    easy_shopping: {
+        question: "Do you like shopping on the Internet?",
+        correctGroups: [
+            ["it is", "easy", "for me", "to", "buy", "things.", "It saves time."],
+            ["it is", "easy", "for me", "to", "buy", "things.", "It is convenient."]
+        ],
+        dummyBlocks: ["is it", "buying", "to buying", "for my", "save time"],
+        grammarTip: "便利さをアピールする <b>【It is easy for me to ＋ 動詞原形】</b> です。",
+        expPoints: ["2文目には『時間の節約（It saves time.）』か『便利（It is convenient.）』で締めます。", "ダミーの <i>save time</i> は、主語が It なのに単数の「s」が付いていないため文法ミスになります。"]
+    },
+    easy_cooking: {
+        question: "Do you prefer eating at restaurants?",
+        correctGroups: [
+            ["it is", "easy", "for me", "to", "eat", "dinner.", "It saves time."],
+            ["it is", "easy", "for me", "to", "eat", "dinner.", "It is convenient."]
+        ],
+        dummyBlocks: ["is it", "eating", "to eating", "for my", "save time"],
+        grammarTip: "外食のメリットを「手軽さ」「時短」にハメ込んで答える構成です。",
+        expPoints: ["自分で料理しないから「簡単・時短」という論理は英検で好まれます。", "to の後ろは必ず原形の <b>eat</b> です。"]
+    },
+    often_weekend: {
+        question: "What do you like to do on weekends?",
+        correctGroups: [
+            ["I often", "play", "video games", "with my", "friends.", "It is very fun."],
+            ["I often", "play", "video games", "with my", "friends.", "It makes me happy."]
+        ],
+        dummyBlocks: ["I am often", "playing", "with mine", "friends with", "very fun"],
+        grammarTip: "日常エピソードを展開する <b>【I often ＋ 動詞原形 ＋ with my friends】</b> 構文です。",
+        expPoints: ["often は一般動詞の前に入ります。<i>I am often play</i> は完全な文法崩壊です。", "『友達と一緒に』を表す <b>with my friends</b> の所有格の語順を正しく配置します。"]
+    },
+    good_bicycle: {
+        question: "Do you like riding bicycles?",
+        correctGroups: [
+            ["it is", "very", "good", "for my", "health.", "I can have a good time."],
+            ["it is", "very", "good", "for my", "health.", "It makes me happy."]
+        ],
+        dummyBlocks: ["is it", "good for my healthy", "health for", "for mine", "having"],
+        grammarTip: "運動系お題を瞬殺する <b>【It is good for my health】</b>（健康に良い）の型です。",
+        expPoints: ["for my の後ろに来るのは名詞の <b>health</b> です。ひっかけの <i>healthy</i>（形容詞）はNGです。", "2文目は運動を楽しんでいる様子を表す表現を綺麗に結合させます。"]
+    }
+};
+
+// 本番形式フル英作文の課題データベース
+const essayDatabase = {
+    essay1: {
+        question: "Do you like studying English?",
+        sample: "I like studying English.<br>First, it is fun for me to learn a lot of things about foreign cultures.<br>Second, it is useful for my future.",
+        tip: "Yes/No型です。1文目で質問のオウム返し（I like studying English.）を行い、後ろに型①と型②の合わせ技をぶち込むことで完璧な29語の作文が完成します。"
+    },
+    essay2: {
+        question: "Which do you prefer, hot weather or cold weather?",
+        sample: "I prefer hot weather.<br>First, I often play sports with my friends outside.<br>Second, it is very good for my health.",
+        tip: "2択選択型です。1文目でどちらか一方をハッキリ宣言（I prefer hot weather.）します。理由は型④（日常習慣）と型⑤（健康）をドッキングさせれば合計26語で合格確定です。"
+    },
+    essay3: {
+        question: "Where do you want to go this summer vacation?",
+        sample: "I want to go to Tokyo.<br>First, it is easy for me to buy many things there.<br>Second, it is very fun for me to watch movies in big theaters.",
+        tip: "疑問詞型です。1文目で場所をズバリ回答（I want to go to Tokyo.）します。東京のメリットとして、型③（簡単便利に買い物できる）と型①（映画を観るのが楽しい）を組み合わせることで33語の完璧な作文になります。"
+    }
+};
+
+let currentKey = '';
+let selectedBlocks = [];
+let missCount = 0;
+const MAX_MISSES = 3;
+let isForcedSolution = false; 
+
+let isTestMode = false;
+let testQuestions = [];
+let testCurrentIndex = 0;
+let testCorrectCount = 0;
+const TEST_TOTAL_COUNT = 5; 
+const TEST_PASS_LINE = 4;   
+
+let currentEssayKey = '';
+
+window.onload = function() {
+    updateCrownsDisplay();
+};
+
+function openModal(groupId) {
+    const data = lectureDatabase[groupId];
+    document.getElementById('modalTitle').innerText = data.title;
+    document.getElementById('modalBody').innerHTML = data.body;
+    
+    const startBtn = document.getElementById('modalStartBtn');
+    if (data.targetQuiz) {
+        startBtn.style.display = 'block';
+        startBtn.onclick = function() {
+            closeModal();
+            startQuiz(data.targetQuiz);
+        };
+    } else {
+        startBtn.style.display = 'none';
+    }
+    document.getElementById('lectureModal').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('lectureModal').style.display = 'none';
+}
+
+function startQuiz(key) {
+    isTestMode = false;
+    document.getElementById('testProgress').style.display = 'none';
+    setupQuizRound(key);
+}
+
+function startMockTest() {
+    isTestMode = true;
+    testCurrentIndex = 0;
+    testCorrectCount = 0;
+    testQuestions = Object.keys(quizDatabase).sort(() => Math.random() - 0.5).slice(0, TEST_TOTAL_COUNT);
+    
+    document.getElementById('testProgress').style.display = 'block';
+    setupQuizRound(testQuestions[testCurrentIndex]);
+}
+
+function setupQuizRound(key) {
+    currentKey = key;
+    selectedBlocks = [];
+    missCount = 0;
+    isForcedSolution = false;
+    
+    document.getElementById('menuSection').style.display = 'none';
+    document.getElementById('gameSection').style.display = 'block';
+    document.getElementById('essaySection').style.display = 'none';
+    document.getElementById('resultBox').style.display = 'none';
+    document.getElementById('checkBtn').style.display = 'block';
+    
+    if (isTestMode) {
+        document.getElementById('testProgress').innerText = `本番模試: 第 ${testCurrentIndex + 1} 問 / 全 ${TEST_TOTAL_COUNT} 問`;
+    }
+    
+    updateMissCounter();
+
+    const data = quizDatabase[key];
+    document.getElementById('question').innerText = data.question;
+
+    const poolSet = new Set();
+    data.correctGroups.forEach(group => {
+        group.forEach(word => poolSet.add(word));
+    });
+    data.dummyBlocks.forEach(word => poolSet.add(word));
+    
+    const allBlocks = Array.from(poolSet);
+    allBlocks.sort(() => Math.random() - 0.5);
+
+    renderChoices(allBlocks);
+    renderSlots();
+}
+
+function updateMissCounter() {
+    const counterEl = document.getElementById('missCounter');
+    const remaining = MAX_MISSES - missCount;
+    counterEl.innerText = `あと ${remaining} 回ミスで解答表示`;
+    if (remaining === 1) {
+        counterEl.style.background = "#f8d7da";
+        counterEl.style.color = "var(--danger)";
+    } else {
+        counterEl.style.background = "#fff3cd";
+        counterEl.style.color = "var(--warning)";
+    }
+}
+
+function exitToMenu() {
+    if (isTestMode) {
+        if (!confirm("模試の途中ですがメニューに戻りますか？（進行度はリセットされます）")) {
+            return;
+        }
+    }
+    showMenu();
+}
+
+function showMenu() {
+    document.getElementById('menuSection').style.display = 'block';
+    document.getElementById('gameSection').style.display = 'none';
+    document.getElementById('essaySection').style.display = 'none';
+    updateCrownsDisplay();
+}
+
+function updateCrownsDisplay() {
+    Object.keys(quizDatabase).forEach(key => {
+        const hasCrown = sessionStorage.getItem(`crown_${key}`) === 'true';
+        const el = document.getElementById(`crown-${key}`);
+        if (el) el.innerText = hasCrown ? '👑' : '';
+    });
+    Object.keys(essayDatabase).forEach(key => {
+        const hasCrown = sessionStorage.getItem(`crown_${key}`) === 'true';
+        const el = document.getElementById(`crown-${key}`);
+        if (el) el.innerText = hasCrown ? '👑' : '';
+    });
+    const testCrown = sessionStorage.getItem('crown_mock_test') === 'true';
+    if(document.getElementById('crown-mock_test')) document.getElementById('crown-mock_test').innerText = testCrown ? '👑' : '';
+}
+
+function renderChoices(blocks) {
+    const pool = document.getElementById('choicePool');
+    pool.innerHTML = '';
+    
+    blocks.forEach((word, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'word-block';
+        btn.innerText = word;
+        btn.id = `block-${index}`;
+        
+        btn.onclick = () => {
+            if (document.getElementById('checkBtn').style.display === 'none') return;
+            if (!btn.classList.contains('selected')) {
+                btn.classList.add('selected');
+                selectedBlocks.push({ word: word, id: `block-${index}` });
+                renderSlots();
+            }
+        };
+        pool.appendChild(btn);
+    });
+}
+
+function renderSlots() {
+    const slotZone = document.getElementById('slotZone');
+    slotZone.innerHTML = '';
+    
+    if (selectedBlocks.length === 0) {
+        slotZone.innerHTML = '<span style="color:#aaa; font-size:0.85rem; margin:auto;">ここにブロックが入る</span>';
+        return;
+    }
+
+    selectedBlocks.forEach((item, index) => {
+        const span = document.createElement('span');
+        span.className = 'word-block';
+        span.innerText = item.word;
+        span.onclick = (e) => {
+            if (document.getElementById('checkBtn').style.display === 'none') return;
+            e.stopPropagation();
+            document.getElementById(item.id).classList.remove('selected');
+            selectedBlocks.splice(index, 1);
+            renderSlots();
+        };
+        slotZone.appendChild(span);
+    });
+}
+
+function clearBlocks() {
+    if (document.getElementById('checkBtn').style.display === 'none') return;
+    selectedBlocks.forEach(item => {
+        const el = document.getElementById(item.id);
+        if(el) el.classList.remove('selected');
+    });
+    selectedBlocks = [];
+    renderSlots();
+}
+
+function checkAnswer() {
+    const data = quizDatabase[currentKey];
+    const resultBox = document.getElementById('resultBox');
+    const userBlockWords = selectedBlocks.map(item => item.word);
+    
+    const isAnyGroupCorrect = data.correctGroups.some(group => JSON.stringify(userBlockWords) === JSON.stringify(group));
+
+    resultBox.style.display = 'block';
+
+    if (isAnyGroupCorrect) {
+        if (!isForcedSolution) {
+            if (!isTestMode) {
+                sessionStorage.setItem(`crown_${currentKey}`, 'true'); 
+            } else {
+                testCorrectCount++; 
+            }
+        }
+        
+        resultBox.className = 'result-box success';
+        showFinalExplanation(resultBox, `🎉 素晴らしい！大正解です！`, userBlockWords.join(' '));
+        document.getElementById('checkBtn').style.display = 'none';
+    } else {
+        missCount++;
+        if (missCount >= MAX_MISSES) {
+            isForcedSolution = true; 
+            resultBox.className = 'result-box force-show';
+            
+            const representativeAnswer = data.correctGroups[0];
+            showFinalExplanation(resultBox, `💡 3回トライしたため代表的な解答例を表示します。正しいテンプレート構造をインプットしましょう！`, representativeAnswer.join(' '));
+            document.getElementById('checkBtn').style.display = 'none';
+            document.getElementById('missCounter').innerText = `解答表示済み`;
+            
+            document.getElementById('slotZone').innerHTML = representativeAnswer.map(w => `<span class='word-block' style='cursor:default; border-color:var(--accent);'>${w}</span>`).join(' ');
+        } else {
+            resultBox.className = 'result-box error';
+            updateMissCounter();
+            let errorMsg = `❌ おっと、どこか違うようです。（あと ${MAX_MISSES - missCount} 回で解答が表示されます）<br><br>`;
+            errorMsg += `・<b>単語の並び順</b>、または2文目のパーツの組み合わせが違います。テンプレートの型を意識してみましょう。<br><small>※上の点線枠の中のブロックを押すと個別に外せます。</small>`;
+            resultBox.innerHTML = errorMsg;
+        }
+    }
+}
+
+function showFinalExplanation(targetElement, statusMessage, finalSentence) {
+    const data = quizDatabase[currentKey];
+    let pointsHtml = '';
+    data.expPoints.forEach(pt => {
+        pointsHtml += `<li>${pt}</li>`;
+    });
+
+    let footerButtonHtml = '';
+    if (isTestMode) {
+        if (testCurrentIndex < testQuestions.length - 1) {
+            footerButtonHtml = `<button class="back-btn" onclick="goToNextTestQuestion()" style="width:100%; margin-top:15px; background:var(--purple); color:#fff;">次の模試問題へ ➔</button>`;
+        } else {
+            footerButtonHtml = `<button class="back-btn" onclick="showTestResult()" style="width:100%; margin-top:15px; background:var(--purple); color:#fff;">🎉 模試の最終結果を確認する</button>`;
+        }
+    } else {
+        footerButtonHtml = `<button class="back-btn" onclick="showMenu()" style="width:100%; margin-top:15px; background:var(--accent); color:#fff;">他のお題も特訓する</button>`;
+    }
+
+    targetElement.innerHTML = `
+        ${statusMessage}
+        <div style="margin: 15px 0; font-size: 1.15rem; background:#fff; padding:10px; border-radius:6px; border-left:4px solid var(--accent);">
+            <b>あなたが完成させた（または代表的な）合格完成文：</b><br>
+            <span style="font-family: monospace;">First, <span style="color:var(--primary); font-weight:bold;">${finalSentence}</span></span>
+        </div>
+        
+        <div class="explanation-title">📝 この問題の「完璧対策」解説</div>
+        <div class="explanation-body">
+            <p>${data.grammarTip}</p>
+            <strong>⚠️ 3級ライティングで減点を防ぐチェックポイント：</strong>
+            <ul>
+                ${pointsHtml}
+            </ul>
+        </div>
+        ${footerButtonHtml}
+    `;
+}
+
+function goToNextTestQuestion() {
+    testCurrentIndex++;
+    setupQuizRound(testQuestions[testCurrentIndex]);
+}
+
+function showTestResult() {
+    const isPassed = testCorrectCount >= TEST_PASS_LINE; 
+    if (isPassed) {
+        sessionStorage.setItem('crown_mock_test', 'true'); 
+    }
+
+    document.getElementById('gameSection').style.display = 'none';
+    document.getElementById('menuSection').style.display = 'block';
+    
+    let resultMsg = `【実戦総合演習・本番模試結果】\n`;
+    resultMsg += `正解数: ${testCorrectCount} / ${TEST_TOTAL_COUNT} 問\n\n`;
+    if (isPassed) {
+        resultMsg += `🎉 【超優秀・合格】最高峰のラインをクリアしました！本番のライティングは自信を持って挑んでください！メニューにゴールドクラウン👑が刻まれました！`;
+    } else {
+        resultMsg += `❌ 【不合格】（合格ラインは ${TEST_PASS_LINE} 問以上正解）。妥協せず全テンプレートの構造をもう一度確認し、満点クリアを目指してリトライしましょう！`;
+    }
+    alert(resultMsg);
+    
+    updateCrownsDisplay();
+}
+
+// ================= フル作文課題演習用（自己完結ノート型）制御ロジック =================
+function startEssayExercise(key) {
+    currentEssayKey = key;
+    document.getElementById('menuSection').style.display = 'none';
+    document.getElementById('gameSection').style.display = 'none';
+    document.getElementById('essaySection').style.display = 'block';
+    document.getElementById('essayResultBox').style.display = 'none';
+    
+    const data = essayDatabase[key];
+    document.getElementById('essayQuestion').innerText = data.question;
+}
+
+function submitEssay() {
+    const data = essayDatabase[currentEssayKey];
+    const resBox = document.getElementById('essayResultBox');
+    
+    resBox.style.display = 'block';
+    
+    // ノート演習完了をトリガーに王冠データを保存
+    sessionStorage.setItem(`crown_${currentEssayKey}`, 'true');
+    
+    resBox.innerHTML = `
+        <h3 style='color:var(--primary); margin-top:0;'>🎉 ノートチェック完了！王冠👑を獲得しました！</h3>
+        
+        <div class="explanation-title" style="color:var(--accent);">📋 減点をゼロにするためのセルフ採点基準</div>
+        <div class="explanation-body" style="background:#f9f9f9; border-left:4px solid var(--accent);">
+            <ul style="margin:0; padding-left:20px;">
+                <li><input type="checkbox"> 1文目で質問に対してハッキリと自分の結論を宣言できているか？</li>
+                <li><input type="checkbox"> 2文目の文頭に <b>First,</b>、3文目の文頭に <b>Second,</b> を使えているか？</li>
+                <li><input type="checkbox"> <b>First,</b> や <b>Second,</b> の直後にカンマ（,）を忘れずに打っているか？</li>
+                <li><input type="checkbox"> 不定詞の <b>to</b> や助動詞 <b>can</b> の後ろが、すべて「動詞の原形」になっているか？</li>
+                <li><input type="checkbox"> 単語数の合計が <b>25語〜35語の範囲内</b> にしっかりと収まっているか？</li>
+                <li><input type="checkbox"> 文頭は大文字、文末はピリオド（.）で終わっているか？</li>
+            </ul>
+        </div>
+        
+        <div class="explanation-title" style="color:var(--purple); margin-top:15px;">💡 この課題の模範合格解答例</div>
+        <div style="background:#fff; border:2px solid var(--purple); padding:12px; border-radius:6px; font-family:monospace; font-size:1.05rem; line-height:1.6; margin-bottom:10px;">
+            ${data.sample}
+        </div>
+        <div class="explanation-body" style="background:#fbf7ff;">
+            <strong>📝 テンプレート活用のコツ・脳内イメージ：</strong><br>${data.tip}
+        </div>
+        <button class="back-btn" onclick="showMenu()" style="width:100%; margin-top:15px; background:var(--primary); color:#fff;">メニューに戻る</button>
+    `;
+    
+    updateCrownsDisplay();
+}
+</script>
+
+</body>
+</html>
