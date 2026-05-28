@@ -596,7 +596,7 @@ const lectureDatabase = {
                    <strong>💡 本番でのアレンジのやり方（例文）：</strong>
                    <ul style="margin: 5px 0 0 0; padding-left: 20px; font-size: 0.9rem;">
                        <li><b>スポーツのお題なら：</b> to の後ろに <span class="tpl-arrange">play tennis</span> を配置。2文目は <span class="tpl-arrange">It makes me happy.</span> で固定！</li>
-                       <li><b>料理のお題なら：</b> to の後ろに <span class="tpl-arrange">make dinner</span> を配置。2文目は <span class="tpl-arrange">I can have a good time.</span> で固定！</li>
+                       <li><b>料理のお題なら：</b> to の後ろに <span class="tpl-arrange">make dinner</span> を配置。2文目は <span class="tpl-arrange">It makes me happy.</span> で固定！</li>
                    </ul>
                </div>
                <p style="margin-top:15px; font-size:0.85rem; color:var(--danger); background:#fff0f0; padding:8px; border-radius:4px; font-weight:bold;">
@@ -614,7 +614,7 @@ const lectureDatabase = {
                <div class="arrange-box">
                    <strong>💡 本番でのアレンジのやり方（例文）：</strong>
                    <ul style="margin: 5px 0 0 0; padding-left: 20px; font-size: 0.9rem;">
-                       <li><b>留学のお題なら：</b> about の後ろに <span class="tpl-arrange">foreign cultures</span>（外国の文化）を置く。2文目は <span class="tpl-arrange">It is useful for my future.</span>（将来役立つ）をドッキング。</li>
+                       <li><b>留学のお題なら：</b> about の後ろに <span class="tpl-arrange">foreign cultures</span>（外国の文化）を置く。2文目は <span class="tpl-arrange">It is interesting for me.</span>（面白い）をドッキング。</li>
                        <li><b>美術館のお題なら：</b> about の後ろに <span class="tpl-arrange">history</span>（歴史）を置く。2文目は <span class="tpl-arrange">It is interesting for me.</span> をドッキング。</li>
                    </ul>
                </div>
@@ -634,7 +634,7 @@ const lectureDatabase = {
                    <strong>💡 本番でのアレンジのやり方（例文）：</strong>
                    <ul style="margin: 5px 0 0 0; padding-left: 20px; font-size: 0.9rem;">
                        <li><b>ネット通販なら：</b> to の後ろに <span class="tpl-arrange">buy things</span> を置く。2文目は <span class="tpl-arrange">It saves time.</span>（時間の節約になる）で締める。</li>
-                       <li><b>レストラン外食なら：</b> to の後ろに <span class="tpl-arrange">eat dinner</span> を置く。2文目は <span class="tpl-arrange">It is convenient.</span>（便利だ）で締める。</li>
+                       <li><b>レストラン外食なら：</b> to の後ろに <span class="tpl-arrange">eat dinner</span> を置く。2文目は <span class="tpl-arrange">It saves time.</span>（時間の節約になる）で締める。</li>
                    </ul>
                </div>
                <p style="margin-top:15px; font-size:0.85rem; color:var(--warning); background:#fffafd; padding:8px; border-radius:4px; font-weight:bold;">
@@ -667,7 +667,7 @@ const lectureDatabase = {
                <div class="arrange-box">
                    <strong>💡 本番でのアレンジのやり方（例文）：</strong>
                    <ul style="margin: 5px 0 0 0; padding-left: 20px; font-size: 0.9rem;">
-                       <li><b>自転車や運動なら：</b> 末尾を <span class="tpl-arrange">health</span>（健康）にする。2文目は <span class="tpl-arrange">I can have a good time.</span> で綺麗に肉付け。</li>
+                       <li><b>自転車や運動なら：</b> 末尾を <span class="tpl-arrange">health</span>（健康）にする。2文目は <span class="tpl-arrange">It makes me happy.</span> で綺麗に肉付け。</li>
                    </ul>
                </div>
                <p style="margin-top:15px; font-size:0.85rem; color:var(--danger); background:#fff0f0; padding:8px; border-radius:4px; font-weight:bold;">
@@ -677,24 +677,21 @@ const lectureDatabase = {
     }
 };
 
-// 全8問の並び替え用データベース
+// 全8問の並び替え用データベース（正解ルートを1つに厳選・固定化）
 const quizDatabase = {
     fun_sports: {
         question: "Do you like playing sports?",
         correctGroups: [
-            ["it is", "fun", "for me", "to", "play", "tennis.", "It makes me happy."],
-            ["it is", "fun", "for me", "to", "play", "tennis.", "I can have a good time."],
-            ["it is", "fun", "for me", "to", "play", "tennis.", "I can make many friends."]
+            ["it is", "fun", "for me", "to", "play", "tennis.", "It makes me happy."]
         ],
         dummyBlocks: ["is it", "for my", "playing", "to playing", "for me to playing"],
         grammarTip: "<b>【It is fun for me to ＋ 動詞の原形】</b>（私にとって〜することは楽しい）の完璧な構文です。",
-        expPoints: ["2文目はハッピー系、楽しむ系、友達作り系どれを選んでも満点評価になります。", "to の後ろは必ず動詞の原形 <b>play</b> です。<i>playing</i> は100%誤りです。"]
+        expPoints: ["2文目で『It makes me happy.』を繋ぐことで、感情を豊かに表現し満点評価になります。", "to の後ろは必ず動詞の原形 <b>play</b> です。<i>playing</i> は100%誤りです。"]
     },
     fun_cooking: {
         question: "Do you like cooking for your family?",
         correctGroups: [
-            ["it is", "fun", "for me", "to", "make", "dinner.", "It makes me happy."],
-            ["it is", "fun", "for me", "to", "make", "dinner.", "I can have a good time."]
+            ["it is", "fun", "for me", "to", "make", "dinner.", "It makes me happy."]
         ],
         dummyBlocks: ["is it", "for my", "making", "to making", "useful"],
         grammarTip: "料理や家事のお題に対して『It is fun to 〜』を最適化させた応用形です。",
@@ -703,8 +700,7 @@ const quizDatabase = {
     learn_foreign: {
         question: "Do you want to study abroad in the future?",
         correctGroups: [
-            ["I can", "learn", "a lot of", "things", "about", "foreign cultures.", "It is interesting for me."],
-            ["I can", "learn", "a lot of", "things", "about", "foreign cultures.", "It is useful for my future."]
+            ["I can", "learn", "a lot of", "things", "about", "foreign cultures.", "It is interesting for me."]
         ],
         dummyBlocks: ["I'm learn", "learning", "a lot", "things of", "about to"],
         grammarTip: "<b>【主語 ＋ can ＋ 動詞の原形 ＋ a lot of things about 〜】</b>の形です。",
@@ -713,8 +709,7 @@ const quizDatabase = {
     learn_museum: {
         question: "Do you like going to museums?",
         correctGroups: [
-            ["we can", "learn", "a lot of", "things", "about", "history.", "It is interesting for me."],
-            ["we can", "learn", "a lot of", "things", "about", "history.", "It is useful for my future."]
+            ["we can", "learn", "a lot of", "things", "about", "history.", "It is interesting for me."]
         ],
         dummyBlocks: ["we can study", "studying", "much of", "about to", "to look"],
         grammarTip: "施設系のお題を『we can learn a lot of things about...』の型で完全撃破する構成です。",
@@ -723,28 +718,25 @@ const quizDatabase = {
     easy_shopping: {
         question: "Do you like shopping on the Internet?",
         correctGroups: [
-            ["it is", "easy", "for me", "to", "buy", "things.", "It saves time."],
-            ["it is", "easy", "for me", "to", "buy", "things.", "It is convenient."]
+            ["it is", "easy", "for me", "to", "buy", "things.", "It saves time."]
         ],
         dummyBlocks: ["is it", "buying", "to buying", "for my", "save time"],
         grammarTip: "便利さをアピールする <b>【It is easy for me to ＋ 動詞原形】</b> です。",
-        expPoints: ["2文目には『時間の節約（It saves time.）』か『便利（It is convenient.）』で締めます。", "ダミーの <i>save time</i> は、主語が It なのに単数の「s」が付いていないため文法ミスになります。"]
+        expPoints: ["2文目には『時間の節約（It saves time.）』を綺麗にドッキングします。", "ダミーの <i>save time</i> は、主語が It なのに単数の「s」が付いていないため文法ミスになります。"]
     },
     easy_cooking: {
         question: "Do you prefer eating at restaurants?",
         correctGroups: [
-            ["it is", "easy", "for me", "to", "eat", "dinner.", "It saves time."],
-            ["it is", "easy", "for me", "to", "eat", "dinner.", "It is convenient."]
+            ["it is", "easy", "for me", "to", "eat", "dinner.", "It saves time."]
         ],
         dummyBlocks: ["is it", "eating", "to eating", "for my", "save time"],
         grammarTip: "外食のメリットを「手軽さ」「時短」にハメ込んで答える構成です。",
-        expPoints: ["自分で料理しないから「簡単・時短」という論理は英検で好まれます。", "to の後ろは必ず原形の <b>eat</b> です。"]
+        expPoints: ["自分で料理しないから「簡単・時短（It saves time.）」という論理は英検で好まれます。", "to の後ろは必ず原形の <b>eat</b> です。"]
     },
     often_weekend: {
         question: "What do you like to do on weekends?",
         correctGroups: [
-            ["I often", "play", "video games", "with my", "friends.", "It is very fun."],
-            ["I often", "play", "video games", "with my", "friends.", "It makes me happy."]
+            ["I often", "play", "video games", "with my", "friends.", "It is very fun."]
         ],
         dummyBlocks: ["I am often", "playing", "with mine", "friends with", "very fun"],
         grammarTip: "日常エピソードを展開する <b>【I often ＋ 動詞原形 ＋ with my friends】</b> 構文です。",
@@ -753,12 +745,11 @@ const quizDatabase = {
     good_bicycle: {
         question: "Do you like riding bicycles?",
         correctGroups: [
-            ["it is", "very", "good", "for my", "health.", "I can have a good time."],
             ["it is", "very", "good", "for my", "health.", "It makes me happy."]
         ],
         dummyBlocks: ["is it", "good for my healthy", "health for", "for mine", "having"],
         grammarTip: "運動系お題を瞬殺する <b>【It is good for my health】</b>（健康に良い）の型です。",
-        expPoints: ["for my の後ろに来るのは名詞の <b>health</b> です。ひっかけの <i>healthy</i>（形容詞）はNGです。", "2文目は運動を楽しんでいる様子を表す表現を綺麗に結合させます。"]
+        expPoints: ["for my の後ろに来るのは名詞の <b>health</b> です。ひっかけの <i>healthy</i>（形容詞）はNGです。", "2文目は運動を楽しんでいる様子（It makes me happy.）を綺麗に結合させます。"]
     }
 };
 
